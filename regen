@@ -1,0 +1,4 @@
+#!/bin/zsh
+cd "${0:A:h}/src"
+../gn-src/out/gn gen out/mini --root=. --dotfile=.mini.gn --root-target=//mini:mini_edge_updater --args='is_debug=false is_component_build=false symbol_level=0 use_custom_libcxx=false use_lld=false use_sysroot=false use_remoteexec=false use_siso=false clang_base_path="/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr" clang_use_chrome_plugins=false treat_warnings_as_errors=false clang_version="21" use_partition_alloc_as_malloc=false use_allocator_shim=false use_blink=false enable_rust=true rust_sysroot_absolute="'"$PWD/../rust"'" rustc_version="1.95.0" enable_backup_ref_ptr_support=false enable_dangling_raw_ptr_checks=false' >../errors 2>&1
+head -24 ../errors

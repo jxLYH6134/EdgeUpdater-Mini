@@ -1,0 +1,6 @@
+#!/bin/zsh
+cd "${0:A:h}"
+export RUSTC_BOOTSTRAP=1 PATH="$PWD/rust/bin:$PATH"
+./ninja -j8 -k 4 -C src/out/mini mini_edge_updater mini_client mini_test_server >build.log 2>&1
+grep -E 'error:|FAILED:|fatal error|Error:|error\[' build.log|cut -c1-230|head -14
+tail -2 build.log|cut -c1-160

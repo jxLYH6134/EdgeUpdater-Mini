@@ -1,0 +1,25 @@
+mini_deps = [
+  "//base",
+  "//chrome/updater/mojom",
+  "//components/named_mojo_ipc_server",
+  "//mojo/core/embedder",
+  "//mojo/public/cpp/bindings",
+  "//mojo/public/cpp/system",
+]
+foreach(name,
+        [
+          "mini_edge_updater",
+          "mini_test_server",
+        ]) {
+  executable(name) {
+    if (name == "mini_test_server") {
+      defines = [ "MINI_TEST" ]
+    }
+    sources = [ "service.cc" ]
+    deps = mini_deps
+  }
+}
+executable("mini_client") {
+  sources = [ "client.cc" ]
+  deps = mini_deps + [ "//mojo/public/cpp/platform" ]
+}
